@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Inter:wght@400;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #08152B;
+  --color-panel: #10213F;
+  --color-line: #243A63;
+  --color-gold: #F5B841;
+  --font-sans: Inter, sans-serif;
+  --font-display: Sora, sans-serif;
+}
+
+@layer base {
+  body { @apply bg-navy font-sans text-white; }
+  h1, h2, h3 { @apply my-4 font-display font-bold leading-tight; }
+  h1 { @apply font-extrabold; }
+  h2 { @apply text-3xl; }
+  h3 { @apply text-xl; }
+  p { @apply my-3; }
+  a { @apply text-gold underline; }
+  img, video { @apply max-w-full; }
+  label { @apply my-2 block; }
+  input, select, textarea { @apply my-1 rounded-lg border border-slate-400 bg-transparent px-4 py-2; }
+  input:not([type=radio]):not([type=checkbox]), textarea { @apply block w-full; }
+  select option { @apply bg-panel text-white; }
+  button { @apply m-1 cursor-pointer rounded-lg border border-slate-400 bg-navy px-4 py-2 font-semibold text-white disabled:opacity-50; }
+}
+
+@layer components {
+  .btn { @apply m-1 inline-block rounded-lg bg-navy px-4 py-2 font-semibold text-white no-underline; }
+}
